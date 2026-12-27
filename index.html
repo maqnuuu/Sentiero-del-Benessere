@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e9">
+  <meta name="description" content="Sentiero del Benessere di Sandra Baldassarri a Imola. Un momento dedicato al relax e al benessere.">
+  <title>Sentiero del Benessere | Sandra Baldassarri – Imola</title>
+  <style>
+    :root {
+      --cream: #f7f4ed;
+      --paper: #fffdf8;
+      --sage: #788675;
+      --sage-dark: #4c5c4d;
+      --olive: #a4a98b;
+      --ink: #29352d;
+      --muted: #6d756d;
+      --line: #e6e3d9;
+      --gold: #b48b55;
+      --shadow: 0 18px 55px rgba(49, 61, 49, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(247,244,237,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(230,227,217,.8);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .brand-mark {
+      width:48px; height:48px; border-radius:50%; object-fit:cover;
+      display:block; border:1px solid rgba(120,134,117,.35); background:#fff;
+    }
+    .brand-name { font-family:Georgia,serif; font-size:17px; line-height:1.15; letter-spacing:.2px; }
+    .brand-name small { display:block; font: 10px "Segoe UI",sans-serif; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-top:5px; }
+    nav { display:flex; align-items:center; gap:27px; }
+    nav a { text-decoration:none; font-size:13px; color:#536054; }
+    nav a:hover { color:var(--gold); }
+    .nav-cta, .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      border-radius:99px; padding:12px 21px; text-decoration:none; font-size:13px; font-weight:650;
+      transition:.2s ease;
+    }
+    .nav-cta, .btn-primary { background:var(--sage-dark); color:white; }
+    .nav-cta:hover, .btn-primary:hover { background:#354638; transform:translateY(-2px); }
+    .hero { padding:82px 0 76px; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.02fr .98fr; align-items:center; gap:55px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:3px; font-size:11px; font-weight:700; }
+    h1,h2,h3 { font-family:Georgia, "Times New Roman", serif; font-weight:400; line-height:1.15; }
+    h1 { font-size:clamp(43px,6vw,72px); margin:18px 0 20px; letter-spacing:-1.8px; }
+    h1 em { color:var(--sage); font-weight:400; }
+    .hero p { color:var(--muted); max-width:490px; font-size:16px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn-outline { border:1px solid #b9c0b3; color:var(--sage-dark); background:transparent; }
+    .btn-outline:hover { background:#edf0e9; }
+    .hero-note { margin-top:28px; display:flex; align-items:center; gap:10px; color:var(--muted); font-size:12px; }
+    .stars { color:#b68d50; letter-spacing:2px; font-size:15px; }
+    .hero-art {
+      min-height:470px; border-radius:48% 48% 18px 18px; position:relative; overflow:hidden;
+      background:linear-gradient(145deg,#d9dfd0,#aab8a4 58%,#7f927f);
+      box-shadow:var(--shadow);
+    }
+    .hero-art:before {
+      content:""; position:absolute; width:290px; height:390px; border:1px solid rgba(255,255,255,.55);
+      border-radius:50%; transform:rotate(32deg); top:42px; left:22%;
+    }
+    .hero-art:after {
+      content:""; position:absolute; width:210px; height:310px; border:1px solid rgba(255,255,255,.48);
+      border-radius:50%; transform:rotate(-30deg); top:85px; left:34%;
+    }
+    .sun { position:absolute; width:180px; height:180px; border-radius:50%; background:rgba(248,239,213,.55); top:75px; right:12%; }
+    .leaf { position:absolute; background:rgba(61,86,66,.68); width:95px; height:180px; border-radius:100% 0 100% 0; transform:rotate(38deg); bottom:8%; left:23%; }
+    .leaf.two { width:75px; height:145px; transform:rotate(75deg); left:47%; bottom:0; background:rgba(241,239,218,.65); }
+    .art-caption { position:absolute; z-index:2; bottom:28px; left:30px; color:white; font:italic 22px Georgia,serif; text-shadow:0 2px 12px #435447; }
+    .section { padding:82px 0; }
+    .section-white { background:var(--paper); }
+    .section-head { max-width:650px; margin:0 auto 43px; text-align:center; }
+    .section-head h2 { font-size:clamp(34px,4vw,48px); margin:12px 0; }
+    .section-head p { color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:center; }
+    .quote-card { background:#e9ede4; border-radius:8px 90px 8px 8px; padding:42px; min-height:300px; display:flex; flex-direction:column; justify-content:space-between; }
+    .quote-card .quote-mark { font:70px Georgia,serif; color:var(--sage); line-height:.7; }
+    .quote-card p { font:italic 24px/1.4 Georgia,serif; color:#435346; }
+    .quote-card small { color:#687468; letter-spacing:1.5px; text-transform:uppercase; font-size:10px; }
+    .about-copy h2 { font-size:43px; margin:12px 0 20px; }
+    .about-copy p { color:var(--muted); }
+    .feature-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+    .feature { border:1px solid var(--line); padding:10px 14px; border-radius:99px; font-size:12px; color:var(--sage-dark); background:#fff; }
+    .review-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .review { background:white; border:1px solid var(--line); border-radius:12px; padding:26px; box-shadow:0 8px 25px rgba(49,61,49,.04); }
+    .review .stars { font-size:14px; }
+    .review p { color:#566158; font:italic 17px/1.55 Georgia,serif; min-height:105px; }
+    .review strong { font-size:13px; }
+    .review small { display:block; color:#899087; font-size:11px; margin-top:4px; }
+    .rating { text-align:center; margin-top:35px; color:var(--muted); font-size:13px; }
+    .rating b { color:var(--ink); font-size:25px; font-family:Georgia,serif; margin-right:8px; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:45px; align-items:start; }
+    .contact-copy h2 { font-size:45px; margin:12px 0 18px; }
+    .contact-copy p { color:var(--muted); }
+    .contact-card { background:white; border:1px solid var(--line); border-radius:14px; padding:28px; }
+    .detail { display:flex; gap:15px; padding:15px 0; border-bottom:1px solid var(--line); }
+    .detail:last-of-type { border:0; }
+    .detail-icon { width:38px; height:38px; flex:none; border-radius:50%; background:#edf0e9; display:grid; place-items:center; color:var(--sage-dark); }
+    .detail strong { display:block; font-size:13px; margin-bottom:3px; }
+    .detail span, .detail a { font-size:13px; color:var(--muted); text-decoration:none; }
+    .contact-card .btn { width:100%; margin-top:15px; }
+    footer { background:#354638; color:#e8ece4; padding:28px 0; font-size:12px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    footer a { color:#e8ece4; }
+    .fineprint { opacity:.72; margin-top:8px; font-size:10px; }
+    @media(max-width:800px) {
+      nav { display:none; }
+      .hero { padding:55px 0; }
+      .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; gap:35px; }
+      .hero-art { min-height:340px; max-width:540px; width:100%; margin:auto; }
+      .section { padding:65px 0; }
+      .review-grid { grid-template-columns:1fr; }
+      .review p { min-height:0; }
+      .quote-card { min-height:250px; }
+    }
+    @media(max-width:430px) {
+      .wrap { width:min(100% - 30px,1120px); }
+      .nav { min-height:68px; }
+      .brand-name { font-size:15px; }
+      .nav-cta { padding:10px 14px; font-size:12px; }
+      h1 { font-size:44px; }
+      .hero-art { min-height:290px; }
+      .about-copy h2,.contact-copy h2 { font-size:36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inizio" aria-label="Sentiero del Benessere, home">
+        <img class="brand-mark" src="logo-sentiero.webp" alt="Logo Sentiero del Benessere">
+        <span class="brand-name">Sentiero del Benessere<small>di Sandra Baldassarri</small></span>
+      </a>
+      <nav aria-label="Navigazione principale">
+        <a href="#filosofia">Il percorso</a>
+        <a href="#recensioni">Recensioni</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+      <a class="nav-cta" href="tel:+393534936151">Chiama Sandra <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inizio">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Benessere · Ascolto · Cura</div>
+          <h1>Ritrova il tuo <em>equilibrio.</em></h1>
+          <p>Un momento tutto tuo, in un ambiente dedicato al benessere. Scopri <strong>Sentiero del Benessere</strong>, lo studio di Sandra Baldassarri a Imola.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+393534936151">☎ &nbsp; 353 493 6151</a>
+            <a class="btn btn-outline" href="#contatti">Dove siamo</a>
+          </div>
+          <div class="hero-note"><span class="stars">★★★★★</span> <span><strong>5,0 su 5</strong> · 24 recensioni su Google</span></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustrazione astratta ispirata alla natura e al relax">
+          <div class="sun"></div><div class="leaf"></div><div class="leaf two"></div>
+          <div class="art-caption">Il benessere inizia da te.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="filosofia">
+      <div class="wrap about-grid">
+        <div class="quote-card">
+          <span class="quote-mark">“</span>
+          <p>Ascoltare il corpo, concedersi una pausa, ritrovare una piacevole sensazione di leggerezza.</p>
+          <small>Sentiero del Benessere</small>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Il tuo spazio di benessere</div>
+          <h2>Un percorso fatto di attenzione e professionalità.</h2>
+          <p>Al Sentiero del Benessere, Sandra ti accoglie con attenzione e disponibilità, per accompagnarti in un momento dedicato a te.</p>
+          <p>Le recensioni dei clienti raccontano un’esperienza apprezzata per gentilezza, preparazione e cura nell’ascolto delle esigenze personali.</p>
+          <div class="feature-row">
+            <span class="feature">Accoglienza attenta</span>
+            <span class="feature">Approccio personalizzato</span>
+            <span class="feature">Ambiente dedicato al relax</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recensioni">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Le parole di chi ci ha scelto</div>
+          <h2>Esperienze che parlano.</h2>
+          <p>Alcune impressioni condivise dai clienti di Sentiero del Benessere.</p>
+        </div>
+        <div class="review-grid">
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“Sandra è una persona gentile e affidabile. Mi sono trovato veramente bene. Ci ritornerò sicuramente.”</p>
+            <strong>Cristian P.</strong><small>Recensione Google · 5 stelle</small>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“Ottima professionalità. Il risultato è stato ottimo, inoltre ho finito con un massaggio ai piedi... super!”</p>
+            <strong>Valentina M.</strong><small>Recensione Google · 5 stelle</small>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“Brava, gentile, professionale e con un ottimo rapporto qualità-prezzo. Consiglio assolutamente!”</p>
+            <strong>Maria Rosaria S.</strong><small>Recensione Google · 5 stelle</small>
+          </article>
+        </div>
+        <div class="rating"><b>5,0/5</b> Valutazione media · 24 recensioni</div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="contatti">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Vieni a trovarci</div>
+          <h2>Il prossimo passo? Una telefonata.</h2>
+          <p>Per informazioni e appuntamenti, contatta direttamente Sandra. Sarà possibile concordare insieme il momento più adatto.</p>
+          <a class="btn btn-primary" href="tel:+393534936151">☎ &nbsp; Chiama 353 493 6151</a>
+        </div>
+        <div class="contact-card">
+          <div class="detail">
+            <div class="detail-icon">⌖</div>
+            <div><strong>Indirizzo</strong><span>Via Cogne, 47<br>40026 Imola (BO), Italia</span></div>
+          </div>
+          <div class="detail">
+            <div class="detail-icon">☎</div>
+            <div><strong>Telefono</strong><a href="tel:+393534936151">353 493 6151</a></div>
+          </div>
+
+          <div class="detail">
+            <div class="detail-icon">◎</div>
+            <div><strong>Instagram</strong><a href="https://www.instagram.com/sentierobenessere/" target="_blank" rel="noopener">@sentierobenessere ↗</a></div>
+          </div>
+          <div class="detail">
+            <div class="detail-icon">f</div>
+            <div><strong>Facebook</strong><a href="https://www.facebook.com/people/Sentiero-del-Benessere/61588578343124/?rdid=kH79SpNFBJZG37rI&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18e21LTu9j%2F" target="_blank" rel="noopener">Sentiero del Benessere ↗</a></div>
+          </div>
+          <div class="detail">
+            <div class="detail-icon">★</div>
+            <div><strong>Valutazione</strong><span>5,0 su 5 · 24 recensioni</span></div>
+          </div>
+          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Via+Cogne+47%2C+40026+Imola+BO">Apri indicazioni su Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>Sentiero del Benessere</strong> · Sandra Baldassarri</div>
+      <div>Via Cogne, 47 · 40026 Imola (BO) · <a href="tel:+393534936151">353 493 6151</a></div>
+      <div><a href="https://www.instagram.com/sentierobenessere/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/people/Sentiero-del-Benessere/61588578343124/?rdid=kH79SpNFBJZG37rI&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18e21LTu9j%2F" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="wrap fineprint">Le informazioni presenti in questa pagina sono state predisposte sulla base dei dati forniti. Contatta lo studio per confermare disponibilità e dettagli dei servizi.</div>
+  </footer>
+</body>
+</html>
